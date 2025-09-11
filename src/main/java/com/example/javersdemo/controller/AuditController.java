@@ -3,7 +3,7 @@ package com.example.javersdemo.controller;
 import com.example.javersdemo.model.Account;
 import com.example.javersdemo.repository.AccountRepository;
 import org.javers.core.Javers;
-import org.javers.core.query.QueryBuilder;
+import org.javers.repository.jql.QueryBuilder;
 import org.javers.core.diff.Change;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
