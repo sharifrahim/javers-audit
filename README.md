@@ -92,21 +92,6 @@ List<Change> emailChanges = javers.findChanges(
 - `GET /audit/email-changes` - View all email modifications
 - `GET /audit/history/{email}` - Get audit history for specific email
 
-## Screenshots
-
-### Account Management
-Create and manage accounts with automatic audit trail capture.
-
-### Audit History
-View detailed change history with before/after comparisons:
-- Change type (INITIAL, UPDATE, DELETE)
-- Commit timestamps
-- Field-level changes
-- Author information
-
-### Email Change Tracking
-Specialized view to track email modifications across all accounts.
-
 ## Project Structure
 
 ```
