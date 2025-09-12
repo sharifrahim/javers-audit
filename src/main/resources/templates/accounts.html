@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Account Management</title>
+    <!-- Compiled and minified CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+    <nav>
+        <div class="nav-wrapper">
+            <a href="#" class="brand-logo">Javers Demo</a>
+            <ul id="nav-mobile" class="right hide-on-med-and-down">
+                <li><a href="/">Accounts</a></li>
+                <li><a href="/audit">Audit</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <h1>Account Management</h1>
+
+    <div class="row">
+        <div class="col s12 m6">
+            <h2 th:if="${account.id == null}">Create Account</h2>
+            <h2 th:if="${account.id != null}">Update Account</h2>
+            <form th:action="${account.id == null} ? @{/accounts} : @{/accounts/update}" th:object="${account}" method="post">
+                <input type="hidden" th:field="*{id}" />
+                <div class="input-field">
+                    <input type="text" id="name" th:field="*{name}" required />
+                    <label for="name">Name</label>
+                </div>
+                <div class="input-field">
+                    <input type="email" id="email" th:field="*{email}" required />
+                    <label for="email">Email</label>
+                </div>
+                <div class="input-field">
+                    <input type="text" id="status" th:field="*{status}" required />
+                    <label for="status">Status</label>
+                </div>
+                <div class="input-field">
+                    <input type="text" id="address" th:field="*{address}" required />
+                    <label for="address">Address</label>
+                </div>
+                <button class="btn waves-effect waves-light" type="submit" name="action">Submit
+                    <i class="material-icons right">send</i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col s12">
+            <h2>Accounts</h2>
+            <table class="striped">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Address</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="acc : ${accounts}">
+                    <td th:text="${acc.id}"></td>
+                    <td th:text="${acc.name}"></td>
+                    <td th:text="${acc.email}"></td>
+                    <td th:text="${acc.status}"></td>
+                    <td th:text="${acc.address}"></td>
+                    <td>
+                        <a th:href="@{/accounts/update/{id}(id=${acc.id})}" class="btn-floating waves-effect waves-light blue"><i class="material-icons">edit</i></a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Compiled and minified JavaScript -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        M.AutoInit();
+    });
+</script>
+</body>
+</html>
